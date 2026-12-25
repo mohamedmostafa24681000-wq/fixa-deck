@@ -1137,6 +1137,7 @@ function mount(){
   DOTS.innerHTML='';
   dotsEls=d.map((s,i)=>{const x=document.createElement('i');x.onclick=()=>go(i);DOTS.appendChild(x);return x;});
   cur=Math.min(cur,N-1);
+  bindSlideClicks();
   setCls(true);
   fitBodies();
 }
@@ -1269,7 +1270,6 @@ document.getElementById('langbtn').textContent=(LANG==='ar'?'EN':'ع');
 const h0=parseInt((location.hash||'').slice(1));
 cur=(isNaN(h0)||h0<1)?0:Math.min(27,h0-1);
 mount();
-bindSlideClicks();
 if(/all=1/.test(location.search)){reveal(items[cur].length);updateProgress();} /* __allmode */
 setTimeout(fitBodies,320);
 setTimeout(()=>showHint(t('hint')),700);
