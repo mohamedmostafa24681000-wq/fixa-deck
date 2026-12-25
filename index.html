@@ -346,6 +346,9 @@ html[lang=en] .mark{letter-spacing:.06em}
 
 html[dir=ltr] body{direction:ltr}
 html[dir=ltr] .title .en{text-align:left}
+
+.folio{font-family:var(--f-head);font-weight:600;font-size:11px;letter-spacing:.16em;color:var(--terra);direction:ltr}
+.seccode{display:none}
 </style>
 </head>
 <body>
@@ -1107,12 +1110,11 @@ function slideHTML(s,i){
   return `<section class="slide" data-i="${i}">
     <div class="top">
       <div class="brand"><span class="dot"></span>FIXA<small>${LANG==='ar'?'فيكسا':''}</small></div>
-      <div class="kicker">${s.kick?`<span>${s.kick}</span><span class="sep"></span>`:''}${s.sec?`<span class="sec">${s.sec}</span>`:''}</div>
+      <div class="kicker"><span class="folio">${String(i+1).padStart(2,'0')}</span><span class="sep"></span>${s.kick?`<span>${s.kick}</span><span class="sep"></span>`:''}${s.sec?`<span class="sec">${s.sec}</span>`:''}</div>
     </div>
     <div class="mid">
-    <div class="seccode">${String(i+1).padStart(2,'0')}</div>
     <div class="head">
-      <h1 class="title">${s.title}${s.en?`<span class="en">${s.en}</span>`:''}</h1>
+      <h1 class="title">${s.title}${(s.en&&s.en.trim().toLowerCase()!==String(s.title).trim().toLowerCase())?`<span class="en">${s.en}</span>`:''}</h1>
       ${s.sub?`<div class="sub">${s.sub}</div>`:''}
       ${statsHTML(s)}
     </div>
@@ -1204,7 +1206,10 @@ function setLang(l,keep){
   try{localStorage.setItem('fixa-lang',l);}catch(e){}
   const btn=document.getElementById('langbtn');
   if(btn)btn.textContent=(l==='ar'?'EN':'ع');
+  const keepStep=stepIdx;
   mount();
+  reveal(Math.min(keepStep,items[cur].length)); updateProgress();
+  const h=document.getElementById('hint'); if(h)h.textContent=t('hint');
 }
 
 /* ---------- input ---------- */
@@ -1268,6 +1273,7 @@ bindSlideClicks();
 if(/all=1/.test(location.search)){reveal(items[cur].length);updateProgress();} /* __allmode */
 setTimeout(fitBodies,320);
 setTimeout(()=>showHint(t('hint')),700);
+addEventListener('fixa-lang',()=>{});
 window.__go=go; window.__setLang=setLang; window.__mount=mount;
 </script>
 </body>
